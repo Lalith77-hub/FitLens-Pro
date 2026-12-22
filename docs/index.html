@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitLens Pro | Career workspace</title>
+
+
+<style>*{box-sizing:border-box}
+body{margin:0;background:#f5f6fb;color:#191c38;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main,nav{width:min(1020px,92%);margin:auto}
+header{background:white;border-bottom:1px solid #e4e6ef}
+nav,.row,.check{display:flex;justify-content:space-between;align-items:center;gap:16px}
+nav{height:74px}nav strong{display:flex;align-items:center;gap:12px;font-size:24px;letter-spacing:-1px}
+i{width:27px;height:27px;border:7px solid #624be8;border-radius:50%;position:relative}
+i:after{content:"";position:absolute;background:#624be8;width:14px;height:7px;transform:rotate(45deg);top:15px;left:10px;border-radius:6px}
+nav span,.tag{color:#08775f;background:#def6ed;padding:5px 12px;border-radius:30px;font-size:13px;font-weight:600}
+.intro{text-align:center;padding:50px 0 24px}
+.intro b,em,a{color:#5b45da;font-style:normal}
+.intro b{font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(31px,4.4vw,50px);letter-spacing:-.05em;line-height:1.12;margin:12px 0}
+p,small,footer{color:#626a80}p{margin:12px 0 18px}
+.grid,.stats{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+section{background:white;border:1px solid #e4e5f0;padding:26px;border-radius:20px;box-shadow:0 5px 15px #24204205}
+h2{font-size:20px;margin:0 0 20px;letter-spacing:-.5px}
+sup{display:inline-block;vertical-align:middle;background:#efebff;color:#5844d4;border-radius:10px;padding:6px 9px;margin-right:12px;font-size:13px}
+.upload{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;background:#f7f6ff;color:#5441c7;border:1.5px dashed #b4a9f9;border-radius:13px;height:143px;gap:4px;margin:0 0 18px;overflow-wrap:anywhere;text-align:center}
+.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+label{font-size:14px;font-weight:600}
+textarea{display:block;resize:vertical;width:100%;height:130px;border-radius:12px;border:1px solid #dce0eb;padding:16px;font-family:inherit;font-size:15px;line-height:1.55;color:inherit;margin-top:8px}
+textarea:focus,.upload:focus-within{outline:2px solid #6654e6}
+#job{height:293px;margin-bottom:7px}
+.row{margin:24px 0}.row h2{margin:0}
+button{background:#5942d7;color:white;font:600 16px "Segoe UI",sans-serif;border:0;border-radius:12px;padding:16px 28px;cursor:pointer}
+button:hover{background:#422bbf}
+#demo{color:#5942d7;background:transparent;padding:8px 0;font-size:15px}
+footer{text-align:center;font-size:13px;padding:24px 0}
+.stats{grid-template-columns:repeat(3,1fr);text-align:center}
+.ring{display:grid;place-items:center;margin:14px auto;background:conic-gradient(#6049e8 var(--p),#efedfa 0);border-radius:50%;width:112px;height:112px}
+.ring strong{background:white;border-radius:50%;width:94px;line-height:94px;font-size:26px}
+.tag{display:inline-block;margin:0 4px 6px 0}.missing,[role=alert]{background:#fff0df;color:#964900}.extra{background:#eeebff;color:#4d35bb}
+h3{font-size:15px;margin:16px 0 8px}
+.check{font-size:14px;border-top:1px solid #eee;padding:5px 0}
+[role=alert]{padding:12px}
+@media(max-width:700px){.grid,.stats{grid-template-columns:1fr}.row{flex-direction:column}.actions{flex-direction:column-reverse}section{padding:18px}.intro{padding-top:30px}}
+[hidden]{display:none!important}
+:root{--paper:#fff;--ink:#18213c;--muted:#596481;--line:#dfe3ee;--light:#f1efff;--accent:#5540c3}
+[data-theme=dark]{color-scheme:dark;--paper:#1e2336;--ink:#f2f3ff;--muted:#bbc4da;--line:#383d55;--light:#302c50;--accent:#bcb1ff;background:#111522}
+body{background:radial-gradient(ellipse at 50% 0%,#8771e714,transparent 55%),#f5f6fb;color:var(--ink);min-height:100vh}
+[data-theme=dark] body{background:radial-gradient(ellipse at 50% 0%,#8771e717,transparent 55%),#111522}
+header,section,textarea,dialog,.metric,.ring strong{background:var(--paper);border-color:var(--line);color:var(--ink)}
+p,small,footer{color:var(--muted)}
+button.quiet,.upload,sup,blockquote,.extra{background:var(--light);color:var(--accent)}
+button.quiet{padding:11px 15px;font-size:14px}
+button:hover{filter:brightness(.94)}
+.intro b,em,#demo,a,.row small{color:var(--accent)}
+.row small{letter-spacing:2px;font-size:11px;font-weight:bold}
+.metric{display:flex;align-items:center;gap:16px;text-align:left;border-radius:18px;border:1px solid var(--line);padding:19px}
+.metric:hover,.metric[aria-pressed=true]{background:var(--paper);border-color:var(--accent)}
+.metric small{display:block;font-size:13px;margin-top:6px;font-weight:400}
+.ring{width:84px;height:84px;flex:none;margin:0;background:conic-gradient(var(--tone,#7059ee) var(--p),var(--line) 0)}
+.metric:nth-child(2){--tone:#328dd6}.metric:nth-child(3){--tone:#11aa87}
+.ring strong{width:68px;line-height:68px;text-align:center;font-size:20px}
+#explain{font-size:14px;min-height:22px}
+.buttons,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tabs{border-bottom:1px solid var(--line);margin:22px 0}
+.tabs button{background:none;padding:12px;color:var(--muted);border-radius:0;border-bottom:3px solid transparent}
+.tabs button.active{color:var(--accent);border-color:var(--accent)}
+blockquote{padding:14px;margin:10px 0;border-radius:10px;overflow-wrap:anywhere}
+.check,details,.task,hr{border:0;border-top:1px solid var(--line)}
+details,.task{padding:18px 0;display:block}
+.task{display:flex;gap:12px;font-size:16px;font-weight:400;cursor:pointer}
+.task:has(:checked){opacity:.65;text-decoration:line-through}
+.task input{width:19px;height:19px;accent-color:#6250de;flex:none}
+progress{display:block;width:100%;height:14px;accent-color:#6652e2;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+dialog{width:min(550px,94%);border-radius:20px;padding:28px;border:1px solid var(--line)}
+dialog::backdrop{background:#0c163777;backdrop-filter:blur(4px)}
+#runs p,#advice{white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:900px){.metric{flex-direction:column;text-align:center}.stats{gap:9px}}
+@media(max-width:700px){.metric{flex-direction:row;text-align:left;padding:12px}.ring{width:66px;height:66px}.ring strong{width:54px;line-height:54px;font-size:16px}.buttons button,button.quiet,.tabs button{font-size:13px;padding:11px 8px}.tabs{gap:2px}.row h1{font-size:32px}nav strong{font-size:19px}.upload small{font-size:11px}}
+sub{font-size:10px;letter-spacing:1px;background:var(--light);color:var(--accent);padding:3px 7px;border-radius:6px}
+select,code{display:block;background:var(--light);color:var(--ink);padding:12px;border-radius:10px;border:1px solid var(--line);font:inherit;width:100%;margin:6px 0 14px}
+code{font-family:monospace;overflow-wrap:anywhere}
+#connected{font-size:14px;color:var(--accent);margin-bottom:14px}
+.additional{background:var(--paper);padding:16px 22px;border-radius:16px;margin-top:18px;border:1px solid var(--line)}
+.additional .grid{margin-top:15px}
+button:disabled{opacity:.55;cursor:default}
+article{padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.buttons a{font-size:14px;padding-right:10px}
+dialog li{margin:12px 0}
+.upload{overflow:hidden}
+#filename{max-width:95%;overflow:hidden}
+#plan,.panel section{min-width:0}
+@media(max-width:600px){nav{height:auto;flex-wrap:wrap;gap:6px;padding:12px 0}nav strong{font-size:18px;gap:7px}nav button.quiet{padding:8px 5px;font-size:12px}nav sub{display:none}.buttons{justify-content:center}.intro{padding-top:24px}.intro h1{font-size:34px}.tabs button{font-size:14px}.row{align-items:flex-start}.actions{align-items:stretch}}
+</style></head><body><header><nav><strong><i></i>FitLens <sub>PRO</sub></strong><div>  <button class="quiet" id="theme">Dark mode</button></div></nav></header>
+
+
+<main>
+
+<div class="row"><div><small>INTERACTIVE DEMO   /   SAMPLE DATA</small><h1>Internship match report</h1></div>
+</div>
+<div id="status" role="status"></div>
+<div class="stats">
+
+<button class="metric" data-info="Matched skills divided by all recognized job skills. Every recognized skill has equal weight." aria-pressed="true">
+<div class="ring" style="--p:75%"><strong>75%</strong></div><div>Skill match<small>6 of 8 skills</small></div></button>
+
+<button class="metric" data-info="TF-IDF cosine similarity measures shared wording. Different phrasing can lower this score." aria-pressed="false">
+<div class="ring" style="--p:19%"><strong>19%</strong></div><div>Text similarity<small>Shared wording</small></div></button>
+
+<button class="metric" data-info="Each of the five detected items contributes 20 points. Layout and recruiter preferences are outside this check." aria-pressed="false">
+<div class="ring" style="--p:100%"><strong>100%</strong></div><div>ATS checklist<small>Basic completeness</small></div></button>
+
+</div>
+<p id="explain" aria-live="polite"></p>
+<div class="tabs"><button class="active" data-tab="summary">Overview</button><button data-tab="compare">Compare jobs</button><button data-tab="roles">Career paths</button><button data-tab="plan">Learning plan</button></div>
+<div class="grid panel" id="summary">
+<section><h2>Skill breakdown</h2>
+
+<h3>Matched · 6</h3>
+<span class="tag matched">Flask</span><span class="tag matched">Git</span><span class="tag matched">Machine learning</span><span class="tag matched">Pandas</span><span class="tag matched">Python</span><span class="tag matched">scikit-learn</span>
+
+<h3>Missing from resume · 2</h3>
+<span class="tag missing">Matplotlib</span><span class="tag missing">SQL</span>
+
+<h3>Other resume skills · 0</h3>
+<small>None detected</small>
+
+<h3>ATS checklist</h3>
+<div class="check">Email<b>✓ Found</b></div><div class="check">Phone<b>✓ Found</b></div><div class="check">Education<b>✓ Found</b></div><div class="check">Skills<b>✓ Found</b></div><div class="check">Projects or experience<b>✓ Found</b></div>
+<p>These scores cannot predict hiring decisions.</p></section>
+<section><h2>Resume coach</h2>
+<small>Closest wording in your resume</small><blockquote>Skills: Python, Pandas, Flask, Git, scikit-learn</blockquote>
+<p>Try this structure for the highlighted line: Built [feature] using Flask to [task]. Verified it with [test or measured result]. Replace each bracket with evidence.</p><p>Check Matplotlib, SQL. If you have used these, describe where and what you built.</p><p>Connect Flask to a specific project decision and explain its impact.</p>
+</section>
+</div>
+<section class="panel" id="compare" hidden="">
+<h2>Job comparison</h2><p>Three fictional listings ordered by keyword coverage. The overview shows Job 1.</p>
+
+<article><b>Job 2 · Python developer</b><p>3 of 3 recognized skills · 100%</p>
+<progress max="100" value="100"></progress>
+<small>All recognized skills found</small></article>
+
+<article><b>Job 1 · Machine Learning Intern</b><p>6 of 8 recognized skills · 75%</p>
+<progress max="100" value="75"></progress>
+<span class="tag missing">Matplotlib</span><span class="tag missing">SQL</span></article>
+
+<article><b>Job 3 · Data analyst</b><p>1 of 3 recognized skills · 33%</p>
+<progress max="100" value="33"></progress>
+<span class="tag missing">Excel</span><span class="tag missing">SQL</span></article>
+
+</section>
+<section class="panel" id="roles" hidden=""><h2>Roles to explore</h2><p>Based on six sample skills per role. Select a role to see the overlap. These are practice profiles, not job openings.</p>
+<details open=""><summary>Machine learning intern · 83%<progress value="83" max="100"></progress></summary>
+<p>Found &nbsp; Git, Machine learning, Pandas, Python, scikit-learn</p><p>To explore &nbsp; NumPy</p></details><details><summary>Python backend intern · 50%<progress value="50" max="100"></progress></summary>
+<p>Found &nbsp; Flask, Git, Python</p><p>To explore &nbsp; FastAPI, REST API, SQL</p></details><details><summary>Applied AI intern · 33%<progress value="33" max="100"></progress></summary>
+<p>Found &nbsp; Git, Python</p><p>To explore &nbsp; FastAPI, LLM, NLP, RAG</p></details></section>
+<section class="panel" id="plan" hidden=""><h2>Your learning plan</h2><p>Practice the skills missing from your resume. Check off exercises as you finish. Progress is stored in this browser by skill.</p>
+
+<progress id="done" value="0" max="2"></progress><small id="completion"></small>
+<label class="task"><input type="checkbox" value="SQL"><span><b>SQL</b><br>Join movies with ratings, group by genre and verify one average manually.</span></label><label class="task"><input type="checkbox" value="Matplotlib"><span><b>Matplotlib</b><br>Plot the five most common genres and write a caption explaining the result.</span></label></section>
+
+
+
+<footer>FitLens Pro · Portfolio demo by Lalith G · Fictional example</footer>
+</main>
+
+<script>const el=id=>document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+function theme(mode) {
+  document.documentElement.dataset.theme = localStorage.fitTheme = mode;
+  el('theme').textContent = mode === 'dark' ? 'Light mode' : 'Dark mode';
+}
+theme(localStorage.fitTheme || 'light');
+el('theme').onclick = () => theme(localStorage.fitTheme === 'dark' ? 'light' : 'dark');
+all('.metric').forEach(button => button.onclick = () => {
+  all('.metric').forEach(b=>b.setAttribute('aria-pressed',b===button));
+  el('explain').textContent=button.dataset.info;
+});
+all('.metric')[0]?.click();
+all('[data-tab]').forEach(button=>button.onclick=()=>{
+  all('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));
+  all('.panel').forEach(p=>p.hidden=p.id!==button.dataset.tab);
+});
+function progress(){
+  const n=all('.task input:checked').length;
+  el('done').value=n;
+  el('completion').textContent=n+' of '+el('done').max+' complete';
+}
+all('.task input').forEach(box=>box.checked=localStorage.getItem('fit.task.'+box.value)==='1'); if(el('done')) progress();
+all('.task input').forEach(box=>box.onchange=()=>{localStorage.setItem('fit.task.'+box.value,box.checked?'1':'0');progress()});
+</script></body></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitLens Pro | Career workspace</title>
+<script>document.documentElement.dataset.theme=localStorage.fitTheme||'light'</script>
+<link rel="stylesheet" href="/static/style.css">
+<header><nav><strong><i></i>FitLens <sub>PRO</sub></strong><div><button class="quiet" id="setup">AI setup</button> <button class="quiet" id="history">History</button> <button class="quiet" id="theme">Dark mode</button></div></nav></header>
+<dialog id="drawer"><div class="row"><h2>Saved analyses</h2><button class="quiet" onclick="this.closest('dialog').close()">Close</button></div><p>Only scores, skill names and dates are saved on this computer.</p><div id="runs"></div></dialog>
+<dialog id="settings"><div class="row"><h2>Local AI setup</h2><button class="quiet" onclick="this.closest('dialog').close()">Close</button></div>
+<p id="modelStatus" role="status">Checking Ollama…</p>
+<ol><li>Install and open <a href="https://ollama.com/download/windows" target="_blank" rel="noopener">Ollama for Windows</a>.</li>
+<li>In a new terminal, run <code>ollama pull llama3.2:3b</code> The first download uses internet data. For a smaller model, use <code>ollama pull llama3.2:1b</code></li>
+<li>Click Check connection and choose a model under Resume coach.</li></ol>
+<button id="refresh">Check connection</button>
+<p>All scoring works without Ollama. Only matched and missing skill names are sent to the selected local model.</p></dialog>
+<main>
+{% if result %}
+<div class="row"><div><small>JOB 1 &nbsp; / &nbsp; ANALYSIS</small><h1>Your match report</h1></div>
+<div class="buttons"><a href="/">New analysis</a>
+<button class="quiet" id="save">Save analysis</button>
+<form method="post"><textarea hidden name="second">{{others[0]}}</textarea><textarea hidden name="third">{{others[1]}}</textarea><textarea hidden name="job">{{job}}</textarea><textarea hidden name="resume">{{resume}}</textarea><button name="action" value="download">Download PDF ↓</button></form>
+</div></div>
+<div id="status" role="status"></div>
+<div class="stats">
+{% for label,n in metrics(result) %}
+<button class="metric" data-info="{{['Matched skills divided by all recognized job skills. Every recognized skill has equal weight.','TF-IDF cosine similarity measures shared wording. Different phrasing can lower this score.','Each of the five detected items contributes 20 points. Layout and recruiter preferences are outside this check.'][loop.index0]}}" aria-pressed="{{'true' if loop.first else 'false'}}">
+<div class="ring" style="--p:{{n or 0}}%"><strong>{{'N/A' if n is none else n|string+'%'}}</strong></div><div>{{label}}<small>{{[result.matched|length|string+' of '+(result.matched|length+result.missing|length)|string+' skills','Shared wording','Basic completeness'][loop.index0]}}</small></div></button>
+{% endfor %}
+</div>
+<p id="explain" aria-live="polite"></p>
+<div class="tabs"><button class="active" data-tab="summary">Overview</button><button data-tab="compare">Compare jobs</button><button data-tab="roles">Career paths</button><button data-tab="plan">Learning plan</button><button data-tab="inputs">Edit inputs</button></div>
+<div class="grid panel" id="summary">
+<section><h2>Skill breakdown</h2>
+{% for label,key in [('Matched','matched'),('Missing from resume','missing'),('Other resume skills','extra')] %}
+<h3>{{label}} · {{result[key]|length}}</h3>
+{% for item in result[key] %}<span class="tag {{key}}">{{item}}</span>{% else %}<small>None detected</small>{% endfor %}
+{% endfor %}
+<h3>ATS checklist</h3>
+{% for key,ok in result.checks.items() %}<div class="check">{{key}}<b>{{'✓ Found' if ok else 'Review'}}</b></div>{% endfor %}
+<p>These scores cannot predict hiring decisions.</p></section>
+<section><h2>Resume coach</h2>
+{% if result.evidence %}<small>Closest wording in your resume</small><blockquote>{{result.evidence}}</blockquote>{% endif %}
+{% for tip in result.tips %}<p>{{tip}}</p>{% endfor %}
+<hr><h3>Local AI coach</h3><p>Only matched and missing skill names go to the model. Verify any generated claims.</p>
+<div id="connected" role="status">Checking local AI…</div>
+<label for="model">Local model</label><select id="model"></select>
+<label for="mode">Coaching task</label><select id="mode"><option value="edits">Improve my resume</option><option value="practice">Practice interview questions</option><option value="project">Plan a weekend project</option><option value="study">Make a five-day study plan</option></select>
+<p><button class="quiet" id="connect">AI setup</button></p>
+<button id="coach" class="quiet">Generate AI suggestions</button><p id="advice" aria-live="polite"></p></section>
+</div>
+<section class="panel" id="compare" hidden>
+<h2>Job comparison</h2><p>Ordered by keyword coverage. The overview and learning plan always use Job 1. Add two more listings under Edit inputs.</p>
+{% for r in result.comparison %}
+<article><b>Job {{r.number}} · {{r.title}}</b><p>{{r.matched}} of {{r.count}} recognized skills · {{'N/A' if r.coverage is none else r.coverage|string+'%'}}</p>
+<progress max="100" value="{{r.coverage or 0}}"></progress>
+{% for skill in r.gaps %}<span class="tag missing">{{skill}}</span>{% else %}<small>{{'All recognized skills found' if r.count else 'No recognized skills'}}</small>{% endfor %}</article>
+{% endfor %}
+<button class="quiet" type="button" onclick="document.querySelector('[data-tab=inputs]').click()">Edit job descriptions</button></section>
+<section class="panel" id="roles" hidden><h2>Roles to explore</h2><p>Based on six sample skills per role. Select a role to see the overlap. These are practice profiles, not job openings.</p>
+{% for r in result.roles %}<details {{'open' if loop.first else ''}}><summary>{{r.name}} · {{r.score}}%<progress value="{{r.score}}" max="100"></progress></summary>
+<p>Found &nbsp; {{r.hits|join(', ')}}</p><p>To explore &nbsp; {{r.gaps|join(', ') or 'Build a portfolio example'}}</p></details>{% else %}No overlap with available profiles. Try including your technical skills.{% endfor %}</section>
+<section class="panel" id="plan" hidden><h2>Your learning plan</h2><p>Practice the skills missing from your resume. Check off exercises as you finish. Progress is stored in this browser by skill.</p>
+{% if result.optional %}<p>Possibly optional based on the listing’s wording · {{result.optional|join(', ')}}. Verify these in the original listing.</p>{% endif %}
+{% if result.plan %}<progress id="done" value="0" max="{{result.plan|length}}"></progress><small id="completion"></small>{% endif %}
+{% for skill,task in result.plan %}<label class="task"><input type="checkbox" value="{{skill}}"><span><b>{{skill}}</b><br>{{task}}</span></label>{% else %}Review the responsibilities manually and prepare a project example for each.{% endfor %}</section>
+<script>const token={{token|tojson}}</script>
+{% else %}
+<div class="intro"><b>RESUME ANALYZER</b><h1>How well does your resume <em>fit?</em></h1>
+<p>Compare up to three jobs, spot missing skills and plan what to learn next.</p></div>
+{% endif %}
+<form id="inputs" class="panel" method="post" enctype="multipart/form-data" {{'hidden' if result else ''}}>
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+<div class="grid">
+<section>
+<h2><sup>01</sup>Your resume</h2>
+<label class="upload">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+<b id="filename">Choose or drop a PDF</b><small>Text-based PDF · 5 MB · Up to 10 pages</small>
+<input type="file" name="pdf" id="pdf" accept=".pdf"></label>
+<label for="resume">Or paste resume text</label>
+<textarea id="resume" name="resume" maxlength="50000" placeholder="Paste your experience, projects and skills here…">{{resume}}</textarea>
+</section>
+<section><h2><sup>02</sup>Job description</h2>
+<textarea id="job" name="job" aria-label="Job description" required minlength="20" maxlength="20000" placeholder="Paste the job listing here, including responsibilities, required skills and qualifications…">{{job}}</textarea>
+<small id="count"></small></section>
+</div>
+<details class="additional" {{'open' if others[0] or others[1] else ''}}><summary>Compare two more jobs <small> · Optional</small></summary><div class="grid">
+{% for value in others %}<label>Job {{loop.index+1}}<textarea name="{{'second' if loop.first else 'third'}}" minlength="20" maxlength="20000" placeholder="Paste another listing…">{{value}}</textarea></label>{% endfor %}</div></details>
+<div class="row actions"><button type="button" id="demo">Try an AI internship example</button><button>Analyze match &nbsp; →</button></div>
+</form>
+<footer>FitLens &nbsp; / &nbsp; Built by Lalith G &nbsp; · &nbsp; Local analysis · History is opt-in</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+function count(){el('count').textContent=el('job').value.length.toLocaleString()+' / 20,000 characters'}
+el('job').oninput=count;
+count();
+el('pdf').onchange=()=>{
+ const file=el('pdf').files[0];
+ el('filename').textContent=file?file.name+' · replaces pasted text':'Choose or drop a PDF';
+};
+el('demo').onclick=()=>{
+ if((el('job').value||el('resume').value||el('pdf').value)&&!confirm('Replace both inputs with sample data?'))return;
+ document.querySelectorAll('.additional textarea').forEach(t=>t.value='');
+ el('pdf').value=''; el('pdf').onchange();
+ el('resume').value='Sample Student | student@example.com | 00000 00000\nEducation: BCA\nSkills: Python, Pandas, Flask, Git, scikit-learn\nProjects: Built a machine learning movie recommender using 2,131 movies and served recommendations through Flask.';
+ el('job').value='Machine Learning Intern\nBuild and evaluate recommendation models in Python with Pandas and scikit-learn. Develop Flask endpoints, use SQL to query datasets and create charts in Matplotlib. Document experiments in Git.';
+ count();
+};
+</script>
+<script src="/static/app.js"></script></html>

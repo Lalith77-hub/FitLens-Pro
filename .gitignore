@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pdf
+.env
+instance/
+venv/
+
+*.sqlite*
+*.db
+*.docx
+.env.*
